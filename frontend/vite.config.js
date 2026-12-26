@@ -8,5 +8,5 @@ export default defineConfig({
     apply: 'serve',
   },
   plugins: [react()],
-  base: "/Personal_Portfolio"
+  base: '/Personal_Portfolio/',
 })
