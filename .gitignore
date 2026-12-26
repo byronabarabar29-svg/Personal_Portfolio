@@ -1,0 +1,32 @@
+# Editor & IDE Directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs & Temporary Files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# Dependency & Build Directories (Common)
+node_modules/
+vendor/
+dist/
+build/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
