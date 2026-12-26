@@ -1,7 +1,5 @@
 import React from 'react'
 import { createBrowserRouter } from 'react-router-dom'
-
-
 import RootLayout from '../layout/RootLayout.jsx' 
 import Index from '../pages/Index.jsx'
 
