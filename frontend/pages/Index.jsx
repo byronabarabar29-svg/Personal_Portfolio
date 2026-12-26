@@ -206,6 +206,25 @@ const skillGroups = [
   },
 ];
 
+const certGroups = [
+  {
+    title: "Javascript Essentials 1",
+    description: "Earners know the syntax of the core JavaScript; can work with variables, operators, flow control, and functions; know the basics of data types system; think algorithmically and can analyze problems using a programmatic conceptual apparatus; and can design, develop, and improve simple JavaScript programs",
+    items: ["JavaScript", "Coding", "Fundamentals"]
+  },
+  {
+    title: "Networking Basics",
+    description: "Earner has knowledge of the types of networks, how they work, how devices send and receive data, the types of network cabling, how IP addresses find information on the Internet, how transport and applications operate, and has practiced building a home wireless network.",
+    items: ["Networking", "Cisco", "Protocols","Network Media"],
+  },
+  {
+    title: "Networking Devices And Initial Configuration",
+    description: "Earner learned characteristics and benefits of cloud and virtualization, explored how to provide Internet Protocol (IP) addresses to devices, calculate an IP addressing scheme, configured Cisco devices to create a small network and tested for connectivity issues.",
+    items: ["Networking", "Cisco Devices", "Cisco IOS","IPv4"],
+  }
+
+];
+
 const experiences = [
   {
     role: "Junior Web Developer",
@@ -643,6 +662,50 @@ const Index = () => {
         </div>
       </section>
 
+      <section
+        id="interests"
+        className="border-y border-[var(--color-line)] bg-[#121a23] py-20 md:py-28"
+      >
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+            <div>
+              <SectionHeading
+                eyebrow="Beyond technology"
+                title="My Hobbies"
+                description="Outside of technology, I enjoy activities that challenge my mind, encourage creativity, and help me appreciate the little things in life."
+              />
+              <div className="mt-8 rounded-md border border-[#2a3a3a] bg-[#141d1c] p-6 md:p-7">
+                <p className="text-[1.02rem] leading-8 text-[#b6c5c2]">
+                  I enjoy meaningful conversations, mental challenges, and
+                  learning from the people around me.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {interests.map((item) => (
+                <div
+                  key={item.label}
+                  className="flex items-start gap-4 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
+                >
+                  <span className="mt-0.5 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-sm bg-[#121a23] text-[var(--color-accent)] ring-1 ring-[#e6ebef]">
+                    {item.icon}
+                  </span>
+                  <div>
+                    <p className="font-display text-base font-semibold text-[var(--color-ink)]">
+                      {item.label}
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-[#93a1b0]">
+                      {item.note}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* SKILLS */}
       <section id="skills" className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -832,7 +895,9 @@ const Index = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section>  {/* END OF EXPERIENCES */}
+    
+
       {/* EDUCATION */}
       <section id="education" className="py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -911,47 +976,57 @@ const Index = () => {
           </div>
         </div>
       </section>
-      {/* INTERESTS */}
-      <section
-        id="interests"
-        className="border-y border-[var(--color-line)] bg-[#121a23] py-20 md:py-28"
-      >
+      
+      {/* CERTIFICATIONS */}
+      <section id="skills" className="py-10 md:py-10">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="grid gap-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
-            <div>
-              <SectionHeading
-                eyebrow="Beyond technology"
-                title="My Hobbies"
-                description="Outside of technology, I enjoy activities that challenge my mind, encourage creativity, and help me appreciate the little things in life."
-              />
-              <div className="mt-8 rounded-md border border-[#2a3a3a] bg-[#141d1c] p-6 md:p-7">
-                <p className="text-[1.02rem] leading-8 text-[#b6c5c2]">
-                  I enjoy meaningful conversations, mental challenges, and
-                  learning from the people around me.
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow="Certifications"
+              title="Certifications"
+              description="A practical set of Cerficiations i have gathered throughout my learning journey"
+            />
+          </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {interests.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-start gap-4 rounded-md border border-[var(--color-line)] bg-[var(--color-surface)] p-5"
-                >
-                  <span className="mt-0.5 inline-flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-sm bg-[#121a23] text-[var(--color-accent)] ring-1 ring-[#e6ebef]">
-                    {item.icon}
-                  </span>
+          <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {certGroups.map((group) => (
+              <div key={group.title} className="surface-card p-6">
+                <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="font-display text-base font-semibold text-[var(--color-ink)]">
-                      {item.label}
-                    </p>
-                    <p className="mt-1 text-sm leading-6 text-[#93a1b0]">
-                      {item.note}
+                    <h3 className="font-display text-lg font-semibold tracking-tight text-[var(--color-ink)]">
+                      {group.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#93a1b0]">
+                      {group.description}
                     </p>
                   </div>
+                  <span className="mt-1 inline-flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-sm bg-[#1a2330] text-[var(--color-accent)]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-4 w-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="m7 8-4 4 4 4M17 8l4 4-4 4M13 6l-2 12"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                 </div>
-              ))}
-            </div>
+                <div className="mt-5 flex flex-wrap gap-2.5">
+                  {group.items.map((item) => (
+                    <span key={item} className="tag-badge">
+                      <span className="tag-dot" aria-hidden="true" />
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
