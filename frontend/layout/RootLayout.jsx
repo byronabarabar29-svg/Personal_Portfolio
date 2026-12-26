@@ -1,17 +1,13 @@
-import { Outlet } from "react-router-dom";
-import Navbar from "../assets/components/Navbar";
-import Footer from "../assets/components/Footer";
-
+import React from 'react'
+import {Outlet} from 'react-router-dom'
 const RootLayout = () => {
   return (
-    <div className="min-h-screen bg-[var(--color-surface)] text-[var(--color-ink)]">
-      <Navbar />
+    <div>
       <main>
-        <Outlet />
+        <Outlet/>
       </main>
-      <Footer />
     </div>
-  );
-};
+  )
+}
 
-export default RootLayout;
+export default RootLayout
